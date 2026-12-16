@@ -1798,7 +1798,413 @@ html, body {
 
 </body>
 </html>` },
-  { id: "vex-5", name: "Vex 5", category: "Platformer", icon: "🏃", rating: "4.9", url: "", html: "" },
+  { id: "vex-5", name: "Vex 5", category: "Platformer", icon: "🏃", rating: "4.9", url: "", html: `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vex 5</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #000;
+  font-family: Arial, sans-serif;
+}
+
+#game-frame {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: #000;
+}
+
+#launch-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: #000;
+  color: white;
+  text-align: center;
+}
+
+#launch-card {
+  width: min(350px, calc(100vw - 32px));
+  padding: 22px 20px 20px;
+  background: rgba(13,20,30,.96);
+  border: 1px solid rgba(170,205,235,.26);
+  border-radius: 13px;
+  box-shadow: 0 12px 38px rgba(0,0,0,.48);
+}
+
+#launch-kicker {
+  margin: 0 0 7px;
+  color: #8dcaff;
+  font: bold 10px/1.4 Arial, sans-serif;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+}
+
+#launch-title {
+  margin: 0 0 8px;
+  font: bold 28px Arial, sans-serif;
+}
+
+#launch-subtitle {
+  margin: 0 auto 17px;
+  color: #b8c4d2;
+  font: 13px/1.5 Arial, sans-serif;
+}
+
+.launch-actions {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+}
+
+.game-button {
+  border: 0;
+  border-radius: 8px;
+  padding: 11px 15px;
+  background: #1e90ff;
+  color: #fff;
+  font: bold 14px Arial, sans-serif;
+  cursor: pointer;
+}
+
+.game-button:hover {
+  background: #0074e8;
+}
+
+#play-button {
+  flex: 1;
+}
+
+#launch-fullscreen-button {
+  background: #26384b;
+  border: 1px solid #3a526b;
+}
+
+#launch-fullscreen-button:hover {
+  background: #344b63;
+}
+
+#fullscreen-button {
+  display: none;
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 999900;
+  padding: 8px 16px;
+}
+
+body.game-started #fullscreen-button {
+  display: block;
+}
+
+@media(max-width:440px) {
+  #launch-card {
+    padding: 20px 15px 16px;
+  }
+
+  #launch-title {
+    font-size: 24px;
+  }
+
+  .game-button {
+    font-size: 13px;
+    padding: 11px 10px;
+  }
+
+  #fullscreen-button {
+    right: 12px;
+    bottom: 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<iframe
+  id="game-frame"
+  title="Vex 5"
+  src="about:blank"
+  allow="autoplay; fullscreen; gamepad; pointer-lock"
+  allowfullscreen>
+</iframe>
+
+<div id="launch-overlay">
+  <div id="launch-card">
+
+    <p id="launch-kicker">PLATFORM ADVENTURE</p>
+
+    <h1 id="launch-title">Vex 5</h1>
+
+    <p id="launch-subtitle">
+      Ready to play? Start here or open the game in a new tab.
+    </p>
+
+    <div class="launch-actions">
+
+      <button id="play-button" class="game-button">
+        Click to Play
+      </button>
+
+      <button
+        id="launch-fullscreen-button"
+        class="game-button">
+        Fullscreen ↗
+      </button>
+
+    </div>
+  </div>
+</div>
+
+<button id="fullscreen-button" class="game-button">
+  Fullscreen ↗
+</button>
+
+<script>
+(function() {
+  "use strict";
+
+  /*
+   * VEX 5 GAME FILES
+   * From the original uploaded HTML.
+   */
+
+  const VERSION_URL =
+    "https://cdn.jsdelivr.net/gh/bobydob/JSEngine@0f8467a67ec67e4119180e5d2bef3946fe223c8c/build/v4/version.js";
+
+  const GAME_JS =
+    "https://cdn.jsdelivr.net/gh/bobydob/JSEngine@c9697620dde0cb058865163e27b83208dff2505b/build/v5/v5.min.js";
+
+  const GAME_CSS =
+    "https://cdn.jsdelivr.net/gh/EXM1LITARY/lio@7beab336469d96d153903e03dfe089ff2d2b035c/other/vex5/assets/css/app.css";
+
+  const PHASER_JS =
+    "https://cdnjs.cloudflare.com/ajax/libs/phaser/2.6.2/phaser.min.js";
+
+  const frame =
+    document.getElementById("game-frame");
+
+  const overlay =
+    document.getElementById("launch-overlay");
+
+  const playButton =
+    document.getElementById("play-button");
+
+  const bigFullscreen =
+    document.getElementById("launch-fullscreen-button");
+
+  const miniFullscreen =
+    document.getElementById("fullscreen-button");
+
+  let gameStarted = false;
+
+  /*
+   * Build the Vex 5 game page.
+   */
+
+  const GAME_HTML = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+
+<title>Vex 5</title>
+
+<link rel="stylesheet" href="${GAME_CSS}">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+}
+
+#content {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #000;
+}
+
+#content canvas {
+  display: block;
+  margin: 0 auto;
+}
+
+#loader {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  background: black;
+  font: 16px Arial,sans-serif;
+  z-index: 1000;
+  text-align: center;
+  padding: 20px;
+}
+
+#orientation {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div id="content"></div>
+
+<div id="loader">
+  Loading Vex 5...
+</div>
+
+<div id="orientation"></div>
+
+<script src="${PHASER_JS}"><\/script>
+
+<script>
+(function() {
+  var loader = document.getElementById("loader");
+
+  function showError(message) {
+    loader.style.display = "flex";
+    loader.textContent = message;
+    console.error(message);
+  }
+
+  function loadScript(url) {
+    return new Promise(function(resolve, reject) {
+      var script = document.createElement("script");
+      script.src = url;
+      script.onload = resolve;
+      script.onerror = function() {
+        reject(new Error("Could not load " + url));
+      };
+      document.body.appendChild(script);
+    });
+  }
+
+  async function startVex5() {
+    try {
+      if (typeof Phaser === "undefined") {
+        throw new Error("Phaser did not load.");
+      }
+
+      await loadScript("${VERSION_URL}");
+
+      await loadScript("${GAME_JS}");
+
+      if (
+        typeof Vex5 === "undefined" ||
+        typeof Vex5.Game !== "function"
+      ) {
+        throw new Error("Vex 5 game engine was not found.");
+      }
+
+      new Vex5.Game();
+
+      loader.style.display = "none";
+
+    } catch(error) {
+      showError("Vex 5 failed to load: " + error.message);
+    }
+  }
+
+  startVex5();
+})();
+<\/script>
+
+</body>
+</html>`;
+
+  /*
+   * CLICK TO PLAY
+   */
+
+  function startGame() {
+    if (gameStarted) return;
+
+    gameStarted = true;
+
+    frame.srcdoc = GAME_HTML;
+
+    overlay.style.display = "none";
+
+    document.body.classList.add("game-started");
+  }
+
+  /*
+   * FULLSCREEN IN NEW TAB
+   */
+
+  function openFullscreen() {
+    const tab = window.open("about:blank", "_blank");
+
+    if (!tab) {
+      alert(
+        "Your browser blocked the new tab. " +
+        "Allow pop-ups and try again."
+      );
+      return;
+    }
+
+    try {
+      tab.document.open();
+      tab.document.write(GAME_HTML);
+      tab.document.close();
+      tab.focus();
+    } catch(error) {
+      console.error(error);
+      alert("Could not open Vex 5 in a new tab.");
+    }
+  }
+
+  playButton.addEventListener("click", startGame);
+
+  bigFullscreen.addEventListener(
+    "click",
+    openFullscreen
+  );
+
+  miniFullscreen.addEventListener(
+    "click",
+    openFullscreen
+  );
+
+})();
+<\/script>
+
+</body>
+</html>` },
   { id: "vex-6", name: "Vex 6", category: "Platformer", icon: "⚡", rating: "4.9", url: "", html: "" },
   { id: "brotato", name: "Brotato", category: "Action", icon: "🥔", rating: "4.9", url: "", html: "" },
   { id: "spiral-roll", name: "Spiral Roll", category: "Casual", icon: "🌀", rating: "4.6", url: "", html: "" },
