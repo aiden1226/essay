@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050807">
+<title>Unblocked Games I+ | Christmas Edition</title>
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+<div class="snow-layer" id="snow"></div>
+
+<!-- INTRO SCREEN -->
+<section id="intro" class="intro-screen">
+  <div class="intro-content">
+
+    <div class="top-decoration">
+      <span>✦</span>
+      <span>❄</span>
+      <span>✦</span>
+    </div>
+
+    <div class="logo-wrap">
+      <div class="logo-small">WELCOME TO</div>
+      <h1 class="main-logo">
+        UNBLOCKED<br>
+        <span>GAMES <b>I+</b></span>
+      </h1>
+      <div class="logo-underline"></div>
+      <p class="tagline">YOUR CHRISTMAS GAMING DESTINATION</p>
+    </div>
+
+    <div class="search-container">
+      <div class="search-box">
+        <span class="search-icon">⌕</span>
+        <input
+          id="gameSearch"
+          type="text"
+          placeholder="Search for a game..."
+          autocomplete="off"
+        >
+        <span class="search-decoration">❄</span>
+      </div>
+      <div id="searchResults" class="search-results"></div>
+    </div>
+
+    <button id="continueButton" class="continue-button">
+      <span class="space-key">SPACE</span>
+      <span>TO CONTINUE</span>
+      <span class="continue-arrow">→</span>
+    </button>
+
+    <div class="intro-footer">
+      <span>✦</span> MERRY CHRISTMAS <span>✦</span>
+    </div>
+  </div>
+
+  <div class="corner-label">CHRISTMAS EDITION · 2026</div>
+</section>
+
+<!-- MAIN WEBSITE -->
+<section id="homepage" class="homepage hidden">
+
+  <header class="header">
+    <a class="header-logo" href="#" id="homeLogo">
+      UNBLOCKED GAMES <span>I+</span>
+    </a>
+    <div class="header-right">
+      <span class="christmas-label">❄ CHRISTMAS EDITION</span>
+    </div>
+  </header>
+
+  <aside class="sidebar">
+    <button class="nav-button active" data-section="home">
+      <span>⌂</span> Home
+    </button>
+    <button class="nav-button" data-section="games">
+      <span>▦</span> All Games
+    </button>
+    <button class="nav-button" data-section="updates">
+      <span>✦</span> New Updates
+    </button>
+  </aside>
+
+  <main class="main-content">
+    <div class="welcome-banner">
+      <div class="banner-decoration">❄</div>
+      <p class="banner-label">THE HOLIDAY COLLECTION</p>
+      <h2>LET IT SNOW.</h2>
+      <p>Find your next favorite game.</p>
+    </div>
+
+    <div class="section-heading" id="games">
+      <div>
+        <h2>All Games</h2>
+        <p>Explore the collection.</p>
+      </div>
+      <span class="game-count" id="gameCount"></span>
+    </div>
+
+    <div class="home-search">
+      <span>⌕</span>
+      <input id="homeSearch" type="text" placeholder="Find a game...">
+    </div>
+
+    <div class="game-grid" id="gameGrid"></div>
+
+    <footer class="footer">
+      <span>UNBLOCKED GAMES I+</span>
+      <span>✦ MERRY CHRISTMAS ✦</span>
+    </footer>
+  </main>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
