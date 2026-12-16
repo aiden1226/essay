@@ -1,200 +1,1699 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#050807">
-  <meta name="description" content="Unblocked Games I+ - Find your next game.">
-  <title>Unblocked Games I+ | Christmas Edition</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050807">
+<title>Unblocked Games I+ | Christmas Edition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #050807;
+  --green: #123421;
+  --green-light: #1d633c;
+  --red: #c91524;
+  --red-bright: #ff3448;
+  --gold: #e5c477;
+  --white: #f5f7f5;
+  --muted: #a5b5aa;
+}
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+* {
+  box-sizing: border-box;
+}
 
-  <link rel="stylesheet" href="style.css">
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--white);
+  font-family: Inter, Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+button, input {
+  font: inherit;
+}
+
+#particles {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* INTRO */
+
+.intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 48%, #102b1b 0%, #07140d 48%, #030605 100%);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.intro-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .25;
+  background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size: 45px 45px;
+  mask-image: radial-gradient(ellipse, black, transparent 80%);
+}
+
+.intro-screen.leaving {
+  opacity: 0;
+  transform: scale(1.04);
+  pointer-events: none;
+}
+
+.intro-content {
+  position: relative;
+  z-index: 2;
+  width: min(680px, calc(100% - 36px));
+  text-align: center;
+  animation: introAppear 1.2s ease both;
+}
+
+@keyframes introAppear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.top-decoration {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin-bottom: 28px;
+  color: var(--gold);
+  font-size: 19px;
+  animation: decorationGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes decorationGlow {
+  from { opacity: .5; }
+  to { opacity: 1; text-shadow: 0 0 15px var(--gold); }
+}
+
+.logo-small {
+  font-family: Orbitron, sans-serif;
+  font-size: 11px;
+  letter-spacing: 7px;
+  color: #b9d3c0;
+  margin-bottom: 16px;
+}
+
+.main-logo {
+  margin: 0;
+  font-family: Orbitron, sans-serif;
+  font-size: clamp(37px, 8vw, 76px);
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -3px;
+  color: #fff;
+  text-shadow:
+    0 0 8px rgba(255,255,255,.3),
+    0 0 25px rgba(201,21,36,.22);
+  animation: logoGlow 4s ease-in-out infinite alternate;
+}
+
+.main-logo span {
+  color: #f1f5f1;
+}
+
+.main-logo b {
+  color: var(--red-bright);
+  text-shadow: 0 0 18px rgba(255,52,72,.65);
+}
+
+@keyframes logoGlow {
+  from { filter: brightness(.9); }
+  to { filter: brightness(1.2); }
+}
+
+.logo-underline {
+  width: 130px;
+  height: 3px;
+  margin: 22px auto 16px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, transparent, var(--red), var(--gold), var(--green-light), transparent);
+  box-shadow: 0 0 15px rgba(201,21,36,.5);
+}
+
+.tagline {
+  margin: 0;
+  color: #b6cbbd;
+  font-size: 11px;
+  letter-spacing: 4px;
+  font-weight: 600;
+}
+
+/* SEARCH */
+
+.search-container {
+  position: relative;
+  width: min(510px, 100%);
+  margin: 42px auto 0;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  height: 58px;
+  padding: 0 20px;
+  border: 1px solid rgba(201,21,36,.75);
+  border-radius: 40px;
+  background: rgba(7,15,10,.92);
+  box-shadow:
+    0 0 12px rgba(201,21,36,.16),
+    0 0 30px rgba(29,99,60,.12),
+    inset 0 0 15px rgba(255,255,255,.015);
+  transition: .3s ease;
+}
+
+.search-box:focus-within {
+  border-color: #ff5361;
+  box-shadow:
+    0 0 14px rgba(255,52,72,.3),
+    0 0 38px rgba(29,99,60,.2);
+  transform: translateY(-2px);
+}
+
+.search-icon {
+  color: var(--red-bright);
+  font-size: 28px;
+}
+
+.search-box input,
+.home-search input,
+.url-input-box input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: white;
+  font-size: 14px;
+}
+
+.search-box input::placeholder,
+.home-search input::placeholder,
+.url-input-box input::placeholder {
+  color: #83968a;
+}
+
+.search-decoration {
+  color: var(--gold);
+  font-size: 19px;
+}
+
+.search-results {
+  position: absolute;
+  top: calc(100% + 9px);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: none;
+  padding: 7px;
+  border: 1px solid rgba(201,21,36,.5);
+  border-radius: 15px;
+  background: #09130d;
+  box-shadow: 0 12px 35px #0009;
+  text-align: left;
+}
+
+.search-results.show {
+  display: block;
+}
+
+.search-result {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: white;
+  text-align: left;
+  cursor: pointer;
+}
+
+.search-result:hover {
+  background: #173923;
+}
+
+.search-result small {
+  color: var(--gold);
+}
+
+/* CONTINUE */
+
+.continue-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  margin: 36px auto 0;
+  padding: 11px 18px;
+  border: 1px solid rgba(229,196,119,.35);
+  border-radius: 7px;
+  background: rgba(10,20,13,.6);
+  color: #d4e0d6;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.continue-button:hover {
+  border-color: var(--gold);
+  box-shadow: 0 0 20px rgba(229,196,119,.15);
+  transform: translateY(-2px);
+}
+
+.space-key {
+  padding: 5px 9px;
+  border: 1px solid #708276;
+  border-radius: 4px;
+  color: var(--gold);
+  font-size: 9px;
+}
+
+.continue-arrow {
+  color: var(--red-bright);
+  font-size: 16px;
+}
+
+.intro-footer {
+  margin-top: 65px;
+  color: var(--gold);
+  font-family: Orbitron, sans-serif;
+  font-size: 10px;
+  letter-spacing: 4px;
+}
+
+.intro-footer span {
+  color: var(--red-bright);
+}
+
+.corner-label {
+  position: absolute;
+  right: 22px;
+  bottom: 18px;
+  color: #6e8375;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+/* SNOW */
+
+.snow-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 11;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snowflake {
+  position: absolute;
+  top: -20px;
+  color: #fff;
+  opacity: .65;
+  animation: snowfall linear infinite;
+  text-shadow: 0 0 7px #fff;
+}
+
+@keyframes snowfall {
+  to {
+    transform: translate3d(60px, 110vh, 0) rotate(360deg);
+  }
+}
+
+/* HOMEPAGE */
+
+.hidden {
+  display: none !important;
+}
+
+.homepage {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 70% 5%, rgba(29,99,60,.17), transparent 40%),
+    #070b08;
+  animation: homeAppear .8s ease both;
+}
+
+@keyframes homeAppear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+  padding: 0 30px;
+  border-bottom: 1px solid #ffffff12;
+  background: rgba(5,10,7,.92);
+  backdrop-filter: blur(15px);
+}
+
+.header-logo {
+  color: white;
+  font-family: Orbitron, sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.header-logo span {
+  color: var(--red-bright);
+}
+
+.christmas-label {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.sidebar {
+  position: fixed;
+  top: 70px;
+  bottom: 0;
+  left: 0;
+  width: 205px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 28px 14px;
+  border-right: 1px solid #ffffff12;
+  background: #080e0a;
+  z-index: 4;
+}
+
+.nav-button {
+  padding: 13px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #a7b5aa;
+  text-align: left;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.nav-button span {
+  display: inline-block;
+  width: 25px;
+  color: var(--gold);
+}
+
+.nav-button:hover,
+.nav-button.active {
+  background: #173622;
+  color: white;
+}
+
+.main-content {
+  max-width: 1250px;
+  margin-left: 205px;
+  padding: 35px clamp(20px, 4vw, 55px);
+}
+
+.welcome-banner {
+  position: relative;
+  overflow: hidden;
+  padding: 42px;
+  border: 1px solid rgba(201,21,36,.3);
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 90% 10%, #27623d55, transparent 45%),
+    linear-gradient(120deg, #102d1c, #0a160e);
+}
+
+.banner-decoration {
+  position: absolute;
+  top: -30px;
+  right: 45px;
+  color: #e5c47722;
+  font-size: 180px;
+  pointer-events: none;
+}
+
+.banner-label {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin: 0;
+}
+
+.welcome-banner h2 {
+  position: relative;
+  margin: 15px 0 8px;
+  font-family: Orbitron, sans-serif;
+  font-size: clamp(30px, 5vw, 48px);
+}
+
+.welcome-banner p:last-child {
+  color: #b5c9ba;
+  font-size: 13px;
+  margin: 0;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 40px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-size: 21px;
+}
+
+.section-heading p {
+  margin: 6px 0 0;
+  color: #87968b;
+  font-size: 12px;
+}
+
+.game-count {
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 22px 0;
+}
+
+.home-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1 1 280px;
+  max-width: 400px;
+  height: 43px;
+  padding: 0 15px;
+  border: 1px solid #ffffff20;
+  border-radius: 8px;
+  background: #0c150f;
+  transition: border-color .2s;
+}
+
+.home-search:focus-within {
+  border-color: var(--red-bright);
+}
+
+.home-search span {
+  color: var(--red-bright);
+  font-size: 23px;
+}
+
+.category-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cat-pill {
+  padding: 7px 13px;
+  border: 1px solid #ffffff18;
+  border-radius: 20px;
+  background: #0c1610;
+  color: #a5b5aa;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.cat-pill:hover,
+.cat-pill.active {
+  border-color: var(--gold);
+  background: #173622;
+  color: #fff;
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+  gap: 15px;
+}
+
+.game-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 128px;
+  padding: 18px;
+  border: 1px solid #ffffff16;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #142c1c, #0d1911);
+  cursor: pointer;
+  transition: .25s ease;
+  overflow: hidden;
+}
+
+.game-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--red);
+  box-shadow: 0 7px 25px rgba(201,21,36,.18);
+}
+
+.game-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.game-card h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.game-card-icon {
+  font-size: 18px;
+  opacity: 0.85;
+}
+
+.game-card p {
+  margin: 0;
+  color: #93a89a;
+  font-size: 11px;
+}
+
+.game-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+}
+
+.game-card .game-tag {
+  color: var(--gold);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.play-badge {
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: rgba(201, 21, 36, 0.22);
+  border: 1px solid rgba(255, 52, 72, 0.4);
+  color: #ffccd0;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  transition: .2s;
+}
+
+.game-card:hover .play-badge {
+  background: var(--red);
+  color: #fff;
+}
+
+/* UPDATES PANEL */
+.updates-panel {
+  margin-top: 45px;
+  padding: 24px;
+  border: 1px solid rgba(229, 196, 119, 0.22);
+  border-radius: 14px;
+  background: linear-gradient(145deg, #0d1b12, #08100b);
+}
+
+.updates-panel h3 {
+  margin: 0 0 14px;
+  font-family: Orbitron, sans-serif;
+  font-size: 15px;
+  color: var(--gold);
+  letter-spacing: 1px;
+}
+
+.update-item {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #ffffff0d;
+  font-size: 13px;
+  color: #c5d4c9;
+}
+
+.update-item:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.update-date {
+  color: var(--red-bright);
+  font-family: Orbitron, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* GAME PLAYER VIEW */
+.game-player-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  background: rgba(3, 7, 5, 0.96);
+  backdrop-filter: blur(12px);
+  animation: homeAppear .3s ease both;
+}
+
+.player-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 24px;
+  border-bottom: 1px solid #ffffff16;
+  background: #07100b;
+}
+
+.player-title-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.player-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid #ffffff22;
+  border-radius: 8px;
+  background: #102418;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.player-btn:hover {
+  border-color: var(--gold);
+  background: #183624;
+}
+
+.player-btn.red {
+  border-color: rgba(255, 52, 72, 0.5);
+  background: rgba(201, 21, 36, 0.25);
+}
+
+.player-btn.red:hover {
+  background: var(--red);
+}
+
+.player-game-name {
+  margin: 0;
+  font-family: Orbitron, sans-serif;
+  font-size: 16px;
+  color: #fff;
+}
+
+.player-game-cat {
+  font-size: 11px;
+  color: var(--gold);
+}
+
+.player-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.player-stage {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow: hidden;
+}
+
+.player-frame-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  height: 100%;
+  max-height: 76vh;
+  border: 1px solid rgba(229, 196, 119, 0.3);
+  border-radius: 14px;
+  background: #060d09;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.player-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #000;
+}
+
+/* BUILT-IN HOLIDAY MINI-GAME / LAUNCHER FALLBACK */
+.launcher-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 24px;
+  text-align: center;
+  background: radial-gradient(circle at center, #112b1b 0%, #060c08 100%);
+}
+
+.launcher-placeholder h3 {
+  margin: 0 0 8px;
+  font-family: Orbitron, sans-serif;
+  font-size: clamp(20px, 3vw, 28px);
+  color: #fff;
+}
+
+.launcher-placeholder p {
+  max-width: 480px;
+  margin: 0 0 18px;
+  color: #a5b5aa;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.url-input-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: min(460px, 100%);
+  padding: 6px 8px 6px 14px;
+  border: 1px solid rgba(229, 196, 119, 0.4);
+  border-radius: 10px;
+  background: rgba(5, 10, 7, 0.9);
+  margin-bottom: 18px;
+}
+
+.mini-game-canvas {
+  width: 100%;
+  max-width: 640px;
+  height: 240px;
+  border: 1px solid #ffffff1a;
+  border-radius: 10px;
+  background: #040906;
+  cursor: pointer;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 65px;
+  padding: 22px 0;
+  border-top: 1px solid #ffffff14;
+  color: #819487;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+  .main-logo {
+    letter-spacing: -2px;
+  }
+
+  .tagline {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .sidebar {
+    position: sticky;
+    top: 70px;
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    padding: 8px;
+    border-right: 0;
+    border-bottom: 1px solid #ffffff12;
+  }
+
+  .nav-button {
+    flex: 1;
+    padding: 10px 5px;
+    text-align: center;
+    font-size: 11px;
+  }
+
+  .nav-button span {
+    width: auto;
+    margin-right: 4px;
+  }
+
+  .main-content {
+    margin-left: 0;
+    padding: 20px 15px;
+  }
+
+  .header {
+    padding: 0 15px;
+  }
+
+  .header-logo {
+    font-size: 12px;
+  }
+
+  .christmas-label {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .welcome-banner {
+    padding: 28px 22px;
+  }
+
+  .game-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .footer {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
 </head>
-
 <body>
-  <canvas id="particles" aria-hidden="true"></canvas>
-  <div class="snow-layer" id="snow" aria-hidden="true"></div>
 
-  <!-- INTRO -->
-  <section id="intro" class="intro-screen">
-    <div class="intro-content">
-      <div class="top-decoration" aria-hidden="true">
-        <span>✦</span>
-        <span>❄</span>
-        <span>✦</span>
-      </div>
+<canvas id="particles"></canvas>
+<div class="snow-layer" id="snow"></div>
 
+<!-- INTRO SCREEN -->
+<section id="intro" class="intro-screen">
+  <div class="intro-content">
+
+    <div class="top-decoration">
+      <span>✦</span>
+      <span>❄</span>
+      <span>✦</span>
+    </div>
+
+    <div class="logo-wrap">
       <div class="logo-small">WELCOME TO</div>
-
       <h1 class="main-logo">
         UNBLOCKED<br>
         <span>GAMES <b>I+</b></span>
       </h1>
-
       <div class="logo-underline"></div>
       <p class="tagline">YOUR CHRISTMAS GAMING DESTINATION</p>
-
-      <button id="continueButton" class="continue-button">
-        <span class="space-key">SPACE</span>
-        <span>TO CONTINUE</span>
-        <span class="continue-arrow">→</span>
-      </button>
-
-      <div class="intro-footer">
-        <span>✦</span> MERRY CHRISTMAS <span>✦</span>
-      </div>
     </div>
 
-    <div class="corner-label">CHRISTMAS EDITION · 2026</div>
-  </section>
-
-  <!-- MAIN BROWSER -->
-  <section id="homepage" class="homepage hidden">
-    <header class="header">
-      <a href="#" class="header-logo" id="homeLogo">
-        UNBLOCKED GAMES <span>I+</span>
-      </a>
-
-      <div class="header-right">
-        <span class="status-dot"></span>
-        <span class="christmas-label">CHRISTMAS EDITION</span>
+    <div class="search-container">
+      <div class="search-box">
+        <span class="search-icon">⌕</span>
+        <input
+          id="gameSearch"
+          type="text"
+          placeholder="Search for a game..."
+          autocomplete="off"
+        >
+        <span class="search-decoration">❄</span>
       </div>
-    </header>
+      <div id="searchResults" class="search-results"></div>
+    </div>
 
-    <aside class="sidebar">
-      <div class="sidebar-label">NAVIGATION</div>
+    <button id="continueButton" class="continue-button">
+      <span class="space-key">SPACE</span>
+      <span>TO CONTINUE</span>
+      <span class="continue-arrow">→</span>
+    </button>
 
-      <button class="nav-button active" data-action="search">
-        <span class="nav-icon">⌕</span>
-        <span class="nav-text">Search</span>
-      </button>
+    <div class="intro-footer">
+      <span>✦</span> MERRY CHRISTMAS <span>✦</span>
+    </div>
+  </div>
 
-      <button class="nav-button" data-action="games">
-        <span class="nav-icon">▦</span>
-        <span class="nav-text">Games</span>
-      </button>
+  <div class="corner-label">CHRISTMAS EDITION · 2026</div>
+</section>
 
-      <div class="sidebar-divider"></div>
+<!-- MAIN WEBSITE -->
+<section id="homepage" class="homepage hidden">
 
-      <button class="nav-button" data-action="updates">
-        <span class="nav-icon">✦</span>
-        <span class="nav-text">Updates</span>
-      </button>
+  <header class="header">
+    <a class="header-logo" href="#" id="homeLogo">
+      UNBLOCKED GAMES <span>I+</span>
+    </a>
+    <div class="header-right">
+      <span class="christmas-label">❄ CHRISTMAS EDITION</span>
+    </div>
+  </header>
 
-      <div class="sidebar-bottom">
-        <span class="sidebar-christmas">✦</span>
-        <span>HOLIDAY EDITION</span>
+  <aside class="sidebar">
+    <button class="nav-button active" data-section="home">
+      <span>⌂</span> Home
+    </button>
+    <button class="nav-button" data-section="games">
+      <span>▦</span> All Games
+    </button>
+    <button class="nav-button" data-section="updates">
+      <span>✦</span> New Updates
+    </button>
+  </aside>
+
+  <main class="main-content">
+    <div class="welcome-banner">
+      <div class="banner-decoration">❄</div>
+      <p class="banner-label">THE HOLIDAY COLLECTION</p>
+      <h2>LET IT SNOW.</h2>
+      <p>Find your next favorite game.</p>
+    </div>
+
+    <div class="section-heading" id="games">
+      <div>
+        <h2>All Games</h2>
+        <p>Explore the collection — click any card to launch.</p>
       </div>
-    </aside>
+      <span class="game-count" id="gameCount"></span>
+    </div>
 
-    <main class="browser-main">
-      <div class="browser-center">
-        <div class="browser-decoration" aria-hidden="true">
-          <span>✦</span>
-          <span>❄</span>
-          <span>✦</span>
-        </div>
-
-        <div class="browser-logo-small">WELCOME BACK TO</div>
-
-        <h1 class="browser-logo">
-          UNBLOCKED<br>
-          <span>GAMES <b>I+</b></span>
-        </h1>
-
-        <div class="browser-underline"></div>
-
-        <p class="browser-subtitle">YOUR NEXT GAME STARTS HERE.</p>
-
-        <div class="search-container">
-          <div class="search-box">
-            <span class="search-icon" aria-hidden="true">⌕</span>
-
-            <input
-              id="gameSearch"
-              type="search"
-              placeholder="Search for a game..."
-              autocomplete="off"
-              spellcheck="false"
-              aria-label="Search games"
-              aria-controls="searchResults"
-              aria-expanded="false"
-            >
-
-            <span class="search-decoration" aria-hidden="true">❄</span>
-          </div>
-
-          <div
-            id="searchResults"
-            class="search-results"
-            role="listbox"
-            aria-label="Game suggestions"
-          ></div>
-        </div>
-
-        <p class="search-hint">
-          SEARCH FOR A GAME <span>·</span> PRESS ENTER TO OPEN
-        </p>
-
-        <div class="browser-footer">
-          <span>✦ CHRISTMAS COLLECTION ✦</span>
-        </div>
+    <div class="filter-bar">
+      <div class="home-search">
+        <span>⌕</span>
+        <input id="homeSearch" type="text" placeholder="Find a game...">
       </div>
+      <div class="category-pills" id="categoryPills"></div>
+    </div>
 
-      <div id="updatesNotice" class="updates-notice hidden" role="status">
-        <button id="closeUpdates" class="notice-close" aria-label="Close">×</button>
-        <span class="notice-icon">✦</span>
+    <div class="game-grid" id="gameGrid"></div>
+
+    <section class="updates-panel" id="updates">
+      <h3>✦ CHRISTMAS EDITION PATCH NOTES</h3>
+      <div class="update-item">
+        <span class="update-date">DEC 2026</span>
+        <span>Added 9 holiday favorites including Snow Rider 3D, Brotato, Vex 5 &amp; 6, and Granny 2.</span>
+      </div>
+      <div class="update-item">
+        <span class="update-date">NEW UI</span>
+        <span>Introduced Winter Pine &amp; Crimson theme with live snowfall, glowing particles, and instant search.</span>
+      </div>
+      <div class="update-item">
+        <span class="update-date">LAUNCHER</span>
+        <span>Built-in game player frame ready for direct game URLs, fullscreen mode, and a playable Snow Sled mini-game while you add links.</span>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>UNBLOCKED GAMES I+</span>
+      <span>✦ MERRY CHRISTMAS ✦</span>
+    </footer>
+  </main>
+</section>
+
+<!-- GAME PLAYER OVERLAY -->
+<section id="gamePlayer" class="game-player-overlay hidden">
+  <div class="player-topbar">
+    <div class="player-title-group">
+      <button id="closePlayerBtn" class="player-btn">← Back</button>
+      <div>
+        <h2 id="playerGameTitle" class="player-game-name">Game Title</h2>
+        <span id="playerGameCat" class="player-game-cat">Category</span>
+      </div>
+    </div>
+    <div class="player-controls">
+      <button id="fullscreenBtn" class="player-btn red">⛶ Fullscreen</button>
+    </div>
+  </div>
+
+  <div class="player-stage">
+    <div id="playerFrameWrap" class="player-frame-wrap">
+      <!-- Dynamic iframe or interactive Christmas launcher injected here -->
+    </div>
+  </div>
+</section>
+
+<script>
+/*
+  UNBLOCKED GAMES I+
+  Christmas Edition
+*/
+
+// Add actual game URLs in the `url` property whenever you're ready!
+const games = [
+  { name: "Granny 2", category: "Horror", icon: "🕯️", url: "" },
+  { name: "Vex 5", category: "Platformer", icon: "🏃", url: "" },
+  { name: "Vex 6", category: "Platformer", icon: "⚡", url: "" },
+  { name: "Brotato", category: "Action", icon: "🥔", url: "" },
+  { name: "Spiral Roll", category: "Casual", icon: "🌀", url: "" },
+  { name: "Snow Rider 3D", category: "Racing", icon: "🛷", url: "" },
+  { name: "Ragdoll Archers", category: "Action", icon: "🏹", url: "" },
+  { name: "Dude Theft Auto", category: "Adventure", icon: "🕶️", url: "" },
+  { name: "Knife Cutter", category: "Casual", icon: "🗡️", url: "" }
+];
+
+const intro = document.getElementById("intro");
+const homepage = document.getElementById("homepage");
+const continueButton = document.getElementById("continueButton");
+const gameSearch = document.getElementById("gameSearch");
+const searchResults = document.getElementById("searchResults");
+const homeSearch = document.getElementById("homeSearch");
+const gameGrid = document.getElementById("gameGrid");
+const gameCount = document.getElementById("gameCount");
+const categoryPills = document.getElementById("categoryPills");
+
+const gamePlayer = document.getElementById("gamePlayer");
+const playerGameTitle = document.getElementById("playerGameTitle");
+const playerGameCat = document.getElementById("playerGameCat");
+const playerFrameWrap = document.getElementById("playerFrameWrap");
+const closePlayerBtn = document.getElementById("closePlayerBtn");
+const fullscreenBtn = document.getElementById("fullscreenBtn");
+
+let entered = false;
+let activeCategory = "All";
+let miniGameAnimId = null;
+
+// ENTER HOMEPAGE
+
+function enterHomepage() {
+  if (entered) return;
+
+  entered = true;
+  intro.classList.add("leaving");
+
+  setTimeout(() => {
+    intro.classList.add("hidden");
+    homepage.classList.remove("hidden");
+    document.body.style.overflow = "auto";
+  }, 750);
+}
+
+continueButton.addEventListener("click", enterHomepage);
+
+// Spacebar shortcut & Escape handler
+document.addEventListener("keydown", (event) => {
+  const typing = event.target.matches("input, textarea");
+
+  if (event.code === "Space" && !entered && !typing) {
+    event.preventDefault();
+    enterHomepage();
+  }
+
+  if (event.key === "Escape") {
+    searchResults.classList.remove("show");
+    if (!gamePlayer.classList.contains("hidden")) {
+      closeGamePlayer();
+    }
+  }
+});
+
+// GAME SEARCH
+
+function findGames(query) {
+  const normalized = query.trim().toLowerCase();
+  if (!normalized) return [];
+
+  return games.filter(game =>
+    game.name.toLowerCase().includes(normalized) ||
+    game.category.toLowerCase().includes(normalized)
+  );
+}
+
+function showSearchResults(query) {
+  const matches = findGames(query);
+  searchResults.innerHTML = "";
+
+  if (!query.trim()) {
+    searchResults.classList.remove("show");
+    return;
+  }
+
+  searchResults.classList.add("show");
+
+  if (!matches.length) {
+    searchResults.innerHTML = `
+      <div class="search-result">
+        <span>No games found</span>
+        <small>Try another search</small>
+      </div>
+    `;
+    return;
+  }
+
+  matches.slice(0, 6).forEach(game => {
+    const button = document.createElement("button");
+    button.className = "search-result";
+    button.innerHTML = `
+      <span>${escapeHTML(game.name)}</span>
+      <small>${escapeHTML(game.category)}</small>
+    `;
+
+    button.addEventListener("click", () => {
+      enterHomepage();
+
+      setTimeout(() => {
+        homeSearch.value = game.name;
+        renderGames(game.name);
+        openGamePlayer(game);
+      }, 800);
+    });
+
+    searchResults.appendChild(button);
+  });
+}
+
+gameSearch.addEventListener("input", () => {
+  showSearchResults(gameSearch.value);
+});
+
+gameSearch.addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    const query = gameSearch.value.trim();
+
+    if (!query) {
+      enterHomepage();
+      return;
+    }
+
+    enterHomepage();
+
+    setTimeout(() => {
+      homeSearch.value = query;
+      renderGames(query);
+    }, 800);
+  }
+});
+
+document.addEventListener("click", event => {
+  if (!event.target.closest(".search-container")) {
+    searchResults.classList.remove("show");
+  }
+});
+
+// CATEGORY PILLS
+
+function renderCategoryPills() {
+  const categories = ["All", ...new Set(games.map(g => g.category))];
+  categoryPills.innerHTML = "";
+
+  categories.forEach(cat => {
+    const btn = document.createElement("button");
+    btn.className = `cat-pill ${cat === activeCategory ? "active" : ""}`;
+    btn.textContent = cat;
+    btn.addEventListener("click", () => {
+      activeCategory = cat;
+      renderCategoryPills();
+      renderGames(homeSearch.value);
+    });
+    categoryPills.appendChild(btn);
+  });
+}
+
+// HOMEPAGE GAME GRID
+
+function renderGames(query = "") {
+  const normalized = query.trim().toLowerCase();
+
+  const filtered = games.filter(game => {
+    const matchesSearch =
+      game.name.toLowerCase().includes(normalized) ||
+      game.category.toLowerCase().includes(normalized);
+    const matchesCat =
+      activeCategory === "All" || game.category === activeCategory;
+    return matchesSearch && matchesCat;
+  });
+
+  gameGrid.innerHTML = "";
+
+  filtered.forEach(game => {
+    const card = document.createElement("article");
+    card.className = "game-card";
+
+    card.innerHTML = `
+      <div class="game-card-top">
         <div>
-          <strong>NEW UPDATES</strong>
-          <p>More games and updates are coming soon.</p>
+          <h3>${escapeHTML(game.name)}</h3>
+          <p>${escapeHTML(game.category)}</p>
         </div>
+        <span class="game-card-icon">${game.icon || "🎄"}</span>
       </div>
-    </main>
-  </section>
-
-  <!-- GAME LAUNCHER -->
-  <section id="gameLauncher" class="launcher-screen hidden" aria-hidden="true">
-    <div id="launcherCard" class="launcher-card">
-      <div class="launcher-icon">✦</div>
-      <div class="launcher-label">UNBLOCKED GAMES I+</div>
-
-      <h2 id="launcherTitle">Game Title</h2>
-      <p id="launcherDescription">Game category</p>
-
-      <div id="launcherActions" class="launcher-actions hidden">
-        <button id="playGameButton" class="play-button">CLICK TO PLAY</button>
-        <button id="fullscreenButton" class="fullscreen-button">FULLSCREEN</button>
+      <div class="game-card-bottom">
+        <span class="game-tag">CHRISTMAS COLLECTION</span>
+        <span class="play-badge">▶ PLAY</span>
       </div>
+    `;
 
-      <p id="launcherNotice" class="launcher-notice">
-        This game hasn't been connected yet.
+    card.addEventListener("click", () => openGamePlayer(game));
+    gameGrid.appendChild(card);
+  });
+
+  gameCount.textContent = `${filtered.length} ${filtered.length === 1 ? "GAME" : "GAMES"}`;
+
+  if (!filtered.length) {
+    gameGrid.innerHTML = `
+      <p style="color:#a5b5aa; grid-column: 1 / -1;">No matching games found.</p>
+    `;
+  }
+}
+
+homeSearch.addEventListener("input", () => {
+  renderGames(homeSearch.value);
+});
+
+// GAME PLAYER LAUNCHER
+
+function openGamePlayer(game) {
+  stopMiniGame();
+  playerGameTitle.textContent = game.name;
+  playerGameCat.textContent = `❄ ${game.category.toUpperCase()} · CHRISTMAS EDITION`;
+  gamePlayer.classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+
+  if (game.url && game.url.trim()) {
+    loadGameIframe(game.url.trim());
+  } else {
+    renderLauncherPlaceholder(game);
+  }
+}
+
+function loadGameIframe(url) {
+  stopMiniGame();
+  const safeUrl = url.startsWith("http://") || url.startsWith("https://") ? url : `https://${url}`;
+  playerFrameWrap.innerHTML = `
+    <iframe
+      class="player-iframe"
+      src="${escapeHTML(safeUrl)}"
+      allow="fullscreen; autoplay; gamepad"
+      allowfullscreen
+    ></iframe>
+  `;
+}
+
+function renderLauncherPlaceholder(game) {
+  playerFrameWrap.innerHTML = `
+    <div class="launcher-placeholder">
+      <h3>${escapeHTML(game.icon || "🎄")} ${escapeHTML(game.name)}</h3>
+      <p>
+        No embed URL is linked to <strong>${escapeHTML(game.name)}</strong> yet.
+        Paste an unblocked game URL below to launch it immediately, or play the
+        <strong>Holiday Sled Run</strong> mini-game while you wait!
       </p>
-
-      <button id="backToSearch" class="back-button">
-        ← BACK TO SEARCH
-      </button>
+      <div class="url-input-box">
+        <input id="customGameUrlInput" type="url" placeholder="https://example.com/game-embed...">
+        <button id="launchCustomUrlBtn" class="player-btn red">Launch</button>
+      </div>
+      <canvas id="miniGameCanvas" class="mini-game-canvas"></canvas>
+      <p style="font-size:11px; margin-top:10px; color:#e5c477;">
+        Click or press SPACE / UP ARROW to jump over pine trees!
+      </p>
     </div>
+  `;
 
-    <div id="gameStage" class="game-stage hidden">
-      <iframe
-        id="gameFrame"
-        title="Game"
-        allow="autoplay; fullscreen; gamepad"
-        allowfullscreen
-      ></iframe>
+  const input = document.getElementById("customGameUrlInput");
+  const launchBtn = document.getElementById("launchCustomUrlBtn");
 
-      <button id="stageFullscreen" class="stage-fullscreen" title="Open fullscreen">
-        ⛶
-      </button>
+  const handleLaunch = () => {
+    const val = input.value.trim();
+    if (val) {
+      game.url = val;
+      loadGameIframe(val);
+    }
+  };
 
-      <button id="closeGame" class="close-game">CLOSE GAME</button>
-    </div>
-  </section>
+  launchBtn.addEventListener("click", handleLaunch);
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") handleLaunch();
+  });
 
-  <script src="script.js"></script>
+  startMiniSledGame();
+}
+
+function startMiniSledGame() {
+  const canvas = document.getElementById("miniGameCanvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+
+  const rect = canvas.getBoundingClientRect();
+  canvas.width = rect.width || 640;
+  canvas.height = rect.height || 240;
+
+  let sledY = canvas.height - 46;
+  let velocityY = 0;
+  const gravity = 0.65;
+  const jumpForce = -11.5;
+  let isGrounded = true;
+  let score = 0;
+  let speed = 5;
+  let gameOver = false;
+
+  let obstacles = [
+    { x: canvas.width + 80, width: 22, height: 34 },
+    { x: canvas.width + 360, width: 26, height: 42 }
+  ];
+
+  function jump() {
+    if (gameOver) {
+      sledY = canvas.height - 46;
+      velocityY = 0;
+      isGrounded = true;
+      score = 0;
+      speed = 5;
+      gameOver = false;
+      obstacles = [
+        { x: canvas.width + 80, width: 22, height: 34 },
+        { x: canvas.width + 360, width: 26, height: 42 }
+      ];
+      return;
+    }
+    if (isGrounded) {
+      velocityY = jumpForce;
+      isGrounded = false;
+    }
+  }
+
+  canvas.addEventListener("pointerdown", jump);
+
+  const keyHandler = (e) => {
+    if (e.target.matches("input")) return;
+    if (e.code === "Space" || e.code === "ArrowUp") {
+      e.preventDefault();
+      jump();
+    }
+  };
+  document.addEventListener("keydown", keyHandler);
+  canvas._keyHandler = keyHandler;
+
+  function loop() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Snow ground
+    ctx.fillStyle = "#173622";
+    ctx.fillRect(0, canvas.height - 16, canvas.width, 16);
+
+    if (!gameOver) {
+      velocityY += gravity;
+      sledY += velocityY;
+      if (sledY >= canvas.height - 46) {
+        sledY = canvas.height - 46;
+        velocityY = 0;
+        isGrounded = true;
+      }
+
+      score += 0.15;
+      speed = 5 + Math.min(5, score / 150);
+
+      obstacles.forEach(obs => {
+        obs.x -= speed;
+        if (obs.x + obs.width < 0) {
+          obs.x = canvas.width + 140 + Math.random() * 180;
+          obs.height = 28 + Math.random() * 20;
+        }
+
+        // Collision check
+        const sledX = 56;
+        const sledW = 30;
+        const sledH = 28;
+        if (
+          sledX < obs.x + obs.width - 4 &&
+          sledX + sledW > obs.x + 4 &&
+          sledY + sledH > canvas.height - 16 - obs.height + 4
+        ) {
+          gameOver = true;
+        }
+      });
+    }
+
+    // Draw player sled
+    ctx.fillStyle = "#ff3448";
+    ctx.beginPath();
+    ctx.roundRect(54, sledY + 12, 34, 14, 5);
+    ctx.fill();
+    ctx.fillStyle = "#e5c477";
+    ctx.fillRect(50, sledY + 26, 42, 4);
+
+    // Draw pine tree obstacles
+    obstacles.forEach(obs => {
+      const baseY = canvas.height - 16;
+      ctx.fillStyle = "#277a49";
+      ctx.beginPath();
+      ctx.moveTo(obs.x + obs.width / 2, baseY - obs.height);
+      ctx.lineTo(obs.x, baseY);
+      ctx.lineTo(obs.x + obs.width, baseY);
+      ctx.closePath();
+      ctx.fill();
+    });
+
+    // Score HUD
+    ctx.fillStyle = "#e5c477";
+    ctx.font = "bold 13px Orbitron, sans-serif";
+    ctx.fillText(`SCORE: ${Math.floor(score)}`, 16, 26);
+
+    if (gameOver) {
+      ctx.fillStyle = "rgba(3, 7, 5, 0.72)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#fff";
+      ctx.font = "bold 18px Orbitron, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("CRASHED! CLICK OR PRESS SPACE TO RETRY", canvas.width / 2, canvas.height / 2);
+      ctx.textAlign = "left";
+    }
+
+    miniGameAnimId = requestAnimationFrame(loop);
+  }
+
+  loop();
+}
+
+function stopMiniGame() {
+  if (miniGameAnimId) {
+    cancelAnimationFrame(miniGameAnimId);
+    miniGameAnimId = null;
+  }
+  const canvas = document.getElementById("miniGameCanvas");
+  if (canvas && canvas._keyHandler) {
+    document.removeEventListener("keydown", canvas._keyHandler);
+  }
+}
+
+function closeGamePlayer() {
+  stopMiniGame();
+  playerFrameWrap.innerHTML = "";
+  gamePlayer.classList.add("hidden");
+  document.body.style.overflow = "auto";
+}
+
+closePlayerBtn.addEventListener("click", closeGamePlayer);
+
+fullscreenBtn.addEventListener("click", () => {
+  if (!document.fullscreenElement) {
+    playerFrameWrap.requestFullscreen?.().catch(() => {});
+  } else {
+    document.exitFullscreen?.().catch(() => {});
+  }
+});
+
+// Prevent HTML injection in displayed game names.
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[character]);
+}
+
+// NAVIGATION
+
+document.querySelectorAll(".nav-button").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".nav-button").forEach(item => {
+      item.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    const section = button.dataset.section;
+
+    if (section === "home") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else if (section === "games") {
+      document.getElementById("games").scrollIntoView({
+        behavior: "smooth"
+      });
+    } else if (section === "updates") {
+      document.getElementById("updates").scrollIntoView({
+        behavior: "smooth"
+      });
+    }
+  });
+});
+
+document.getElementById("homeLogo").addEventListener("click", event => {
+  event.preventDefault();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+// SNOWFALL
+
+function createSnow() {
+  const snow = document.getElementById("snow");
+  const symbols = ["❄", "·", "✦"];
+
+  for (let i = 0; i < 45; i++) {
+    const flake = document.createElement("span");
+
+    flake.className = "snowflake";
+    flake.textContent = symbols[
+      Math.floor(Math.random() * symbols.length)
+    ];
+
+    flake.style.left = Math.random() * 100 + "%";
+    flake.style.fontSize = (6 + Math.random() * 11) + "px";
+    flake.style.animationDuration = (8 + Math.random() * 15) + "s";
+    flake.style.animationDelay = (-Math.random() * 20) + "s";
+    flake.style.opacity = 0.2 + Math.random() * 0.55;
+
+    snow.appendChild(flake);
+  }
+}
+
+// GLOWING PARTICLES
+
+function startParticles() {
+  const canvas = document.getElementById("particles");
+  const ctx = canvas.getContext("2d");
+
+  let width;
+  let height;
+  let particles = [];
+
+  function resize() {
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+
+    width = window.innerWidth;
+    height = window.innerHeight;
+
+    canvas.width = width * ratio;
+    canvas.height = height * ratio;
+
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+    particles = Array.from({ length: 55 }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      radius: Math.random() * 2 + .5,
+      speed: Math.random() * .35 + .08,
+      color: Math.random() > .5 ? "#c91524" : "#277a49",
+      alpha: Math.random() * .6 + .2
+    }));
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, width, height);
+
+    particles.forEach(particle => {
+      particle.y -= particle.speed;
+
+      if (particle.y < -5) {
+        particle.y = height + 5;
+        particle.x = Math.random() * width;
+      }
+
+      ctx.beginPath();
+      ctx.arc(
+        particle.x,
+        particle.y,
+        particle.radius,
+        0,
+        Math.PI * 2
+      );
+
+      ctx.fillStyle = particle.color;
+      ctx.globalAlpha = particle.alpha;
+      ctx.shadowBlur = 12;
+      ctx.shadowColor = particle.color;
+      ctx.fill();
+    });
+
+    ctx.globalAlpha = 1;
+    ctx.shadowBlur = 0;
+
+    requestAnimationFrame(animate);
+  }
+
+  resize();
+  window.addEventListener("resize", resize);
+  animate();
+}
+
+// INITIALIZE
+
+document.body.style.overflow = "hidden";
+
+renderCategoryPills();
+renderGames();
+createSnow();
+startParticles();
+</script>
 </body>
 </html>
