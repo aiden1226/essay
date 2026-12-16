@@ -1022,7 +1022,782 @@ button, input, textarea, select {
    unblockedOS | CORE SYSTEM STATE & GAME CATALOG
    ========================================================================== */
 const DEFAULT_GAMES = [
-  { id: "granny-2", name: "Granny 2", category: "Horror", icon: "🕯️", rating: "4.8", url: "./granny2.html", html: "" },
+  { id: "granny-2", name: "Granny 2", category: "Horror", icon: "🕯️", rating: "4.8", url: 'granny2.html', html: '<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Granny 2 - Unblocked Games I+</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  font-family: Arial, sans-serif;
+}
+
+#unity-container {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #000;
+}
+
+#unity-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  outline: none;
+}
+
+#unity-warning {
+  position: fixed;
+  left: 50%;
+  top: 12px;
+  transform: translateX(-50%);
+  z-index: 300;
+  max-width: 90%;
+  color: white;
+  text-align: center;
+}
+
+#loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  transition: opacity .4s;
+}
+
+.loading-box {
+  width: min(390px, 85vw);
+  text-align: center;
+}
+
+.spinner {
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 22px;
+  border: 5px solid #182b40;
+  border-top-color: #1e90ff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-box h2 {
+  margin: 0 0 12px;
+  font-size: 26px;
+}
+
+#loading-status {
+  color: #a8b8c9;
+  font-size: 13px;
+  min-height: 32px;
+}
+
+.loading-track {
+  height: 10px;
+  margin-top: 18px;
+  background: #172335;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+#loading-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(
+    90deg,
+    #087cff,
+    #65baff
+  );
+  transition: width .25s;
+}
+
+#loading-percent {
+  margin-top: 12px;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.loading-note {
+  margin-top: 22px;
+  color: #75879b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+</style>
+</head>
+
+<body>
+
+<div id="unity-container">
+  <canvas id="unity-canvas" tabindex="-1"></canvas>
+  <div id="unity-warning"></div>
+</div>
+
+<div id="loading-screen">
+  <div class="loading-box">
+    <div class="spinner"></div>
+
+    <h2>Loading Granny 2</h2>
+
+    <div id="loading-status">
+      Preparing game files...
+    </div>
+
+    <div class="loading-track">
+      <div id="loading-fill"></div>
+    </div>
+
+    <div id="loading-percent">0%</div>
+
+    <p class="loading-note">
+      Loading Unity game files. The first launch may take longer.
+    </p>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  const BASE =
+    "https://cdn.jsdelivr.net/gh/forms-docs-slides-glgl/ngng@main";
+
+  const BUILD = BASE + "/Build";
+
+  const DATA = [
+    "https://cdn.jsdelivr.net/gh/events-files-manager/responsive@090adb8/Build/Granny 2_part1.data",
+    "https://cdn.jsdelivr.net/gh/events-files-manager/responsive@090adb8/Build/Granny 2_part2.data",
+    "https://cdn.jsdelivr.net/gh/events-files-manager/responsive@090adb8/Build/Granny 2_part3.data"
+  ];
+
+  const WASM = [
+    "https://cdn.jsdelivr.net/gh/events-files-manager/stles@e37df5d/f/Granny 2_part1.wasm",
+    "https://cdn.jsdelivr.net/gh/events-files-manager/stles@e37df5d/f/Granny 2_part2.wasm"
+  ];
+
+  const canvas =
+    document.getElementById("unity-canvas");
+
+  const loading =
+    document.getElementById("loading-screen");
+
+  const fill =
+    document.getElementById("loading-fill");
+
+  const percent =
+    document.getElementById("loading-percent");
+
+  const status =
+    document.getElementById("loading-status");
+
+  const warning =
+    document.getElementById("unity-warning");
+
+  let started = false;
+  let progressValue = 0;
+  let gameInstance = null;
+
+  function updateProgress(value, message) {
+    progressValue = Math.max(
+      progressValue,
+      Math.min(100, value)
+    );
+
+    fill.style.width =
+      Math.round(progressValue) + "%";
+
+    percent.textContent =
+      Math.round(progressValue) + "%";
+
+    if (message) {
+      status.textContent = message;
+    }
+  }
+
+  function showError(message) {
+    status.textContent = message;
+    warning.textContent = message;
+    warning.style.background = "#8b2020";
+    warning.style.padding = "10px";
+
+    console.error(message);
+  }
+
+  function loadScript(url) {
+    return new Promise(function (resolve, reject) {
+      const script = document.createElement("script");
+
+      script.src = url;
+      script.onload = resolve;
+
+      script.onerror = function () {
+        reject(new Error("Could not load " + url));
+      };
+
+      document.body.appendChild(script);
+    });
+  }
+
+  const DB_NAME = "granny2_assets";
+  const STORE = "files";
+
+  let dbPromise;
+
+  function openDB() {
+    if (dbPromise) return dbPromise;
+
+    dbPromise = new Promise(function (resolve) {
+      if (!window.indexedDB) {
+        resolve(null);
+        return;
+      }
+
+      try {
+        const request = indexedDB.open(DB_NAME, 1);
+
+        request.onupgradeneeded = function () {
+          if (
+            !request.result.objectStoreNames.contains(STORE)
+          ) {
+            request.result.createObjectStore(STORE);
+          }
+        };
+
+        request.onsuccess = function () {
+          resolve(request.result);
+        };
+
+        request.onerror = function () {
+          resolve(null);
+        };
+
+        request.onblocked = function () {
+          resolve(null);
+        };
+      } catch (error) {
+        resolve(null);
+      }
+    });
+
+    return dbPromise;
+  }
+
+  async function cacheGet(url) {
+    const db = await openDB();
+
+    if (!db) return null;
+
+    return new Promise(function (resolve) {
+      try {
+        const request = db
+          .transaction(STORE, "readonly")
+          .objectStore(STORE)
+          .get(url);
+
+        request.onsuccess = function () {
+          resolve(request.result || null);
+        };
+
+        request.onerror = function () {
+          resolve(null);
+        };
+      } catch (error) {
+        resolve(null);
+      }
+    });
+  }
+
+  async function cachePut(url, buffer) {
+    const db = await openDB();
+
+    if (!db) return;
+
+    try {
+      const transaction =
+        db.transaction(STORE, "readwrite");
+
+      transaction
+        .objectStore(STORE)
+        .put(buffer, url);
+    } catch (error) {}
+  }
+
+  async function fetchAsset(url) {
+    const cached = await cacheGet(url);
+
+    if (cached) return cached;
+
+    const response = await fetch(url);
+
+    if (!response.ok) {
+      throw new Error(
+        "HTTP " + response.status +
+        " loading " + url
+      );
+    }
+
+    const buffer = await response.arrayBuffer();
+
+    cachePut(url, buffer);
+
+    return buffer;
+  }
+
+  async function mergeFiles(parts, type, onProgress) {
+    let completed = 0;
+
+    const buffers = await Promise.all(
+      parts.map(async function (url) {
+        const data = await fetchAsset(url);
+
+        completed++;
+        onProgress(completed / parts.length);
+
+        return data;
+      })
+    );
+
+    return URL.createObjectURL(
+      new Blob(buffers, { type: type })
+    );
+  }
+
+  // SDK compatibility
+
+  window.SDK_OPTIONS = {
+    gameId: "local",
+
+    onEvent: function (event) {
+      if (!gameInstance) return;
+
+      try {
+        if (event.name === "SDK_GAME_PAUSE") {
+          gameInstance.SendMessage(
+            "AudioManager",
+            "MuteAudio"
+          );
+        }
+
+        if (event.name === "SDK_GAME_START") {
+          gameInstance.SendMessage(
+            "AudioManager",
+            "UnmuteAudio"
+          );
+        }
+      } catch (error) {}
+    }
+  };
+
+  const noOp = function () {
+    return Promise.resolve();
+  };
+
+  const sdkMethods = {
+    showBanner: noOp,
+    showAd: noOp,
+    showAdBanner: noOp,
+    preloadAd: noOp,
+    preloadRewarded: noOp,
+    showRewarded: noOp,
+    pauseGame: noOp,
+    resumeGame: noOp,
+
+    getUserId: function () {
+      return "";
+    },
+
+    setUserId: noOp
+  };
+
+  window.sdk = new Proxy(sdkMethods, {
+    get: function (target, key) {
+      if (
+        key === "then" ||
+        key === "catch" ||
+        key === "finally"
+      ) {
+        return undefined;
+      }
+
+      if (typeof key === "symbol") {
+        return undefined;
+      }
+
+      return target[key] || noOp;
+    }
+  });
+
+  window.gamemonetize = window.sdk;
+  window.gameMonetize = window.sdk;
+
+  let playerData = {};
+
+  try {
+    playerData = JSON.parse(
+      localStorage.getItem("g2_player") || "{}"
+    );
+  } catch (error) {}
+
+  const player = {
+    getData: async function (keys) {
+      if (!keys || !keys.length) {
+        return playerData;
+      }
+
+      const result = {};
+
+      keys.forEach(function (key) {
+        if (key in playerData) {
+          result[key] = playerData[key];
+        }
+      });
+
+      return result;
+    },
+
+    setData: async function (data) {
+      Object.assign(playerData, data);
+
+      try {
+        localStorage.setItem(
+          "g2_player",
+          JSON.stringify(playerData)
+        );
+      } catch (error) {}
+
+      return true;
+    },
+
+    getStats: async function () {
+      return {};
+    },
+
+    setStats: async function () {
+      return true;
+    },
+
+    incrementStats: async function () {
+      return {};
+    },
+
+    getName: function () {
+      return "Player";
+    },
+
+    getPhoto: function () {
+      return "";
+    },
+
+    getUniqueID: function () {
+      return "local-player";
+    },
+
+    getMode: function () {
+      return "lite";
+    },
+
+    isAuthorized: function () {
+      return false;
+    }
+  };
+
+  const leaderboards = {
+    setLeaderboardScore: noOp,
+
+    getLeaderboardDescription:
+      async function (name) {
+        return {
+          title: { en: name }
+        };
+      },
+
+    getLeaderboardEntries:
+      async function () {
+        return { entries: [] };
+      },
+
+    getLeaderboardPlayerEntry:
+      async function () {
+        return null;
+      }
+  };
+
+  const ysdk = {
+    environment: {
+      app: { id: "0" },
+      browser: { lang: "en" },
+      i18n: {
+        lang: "en",
+        tld: "com"
+      },
+      payload: null
+    },
+
+    deviceInfo: {
+      type: "desktop",
+      isDesktop: function () { return true; },
+      isMobile: function () { return false; },
+      isTablet: function () { return false; },
+      isTV: function () { return false; }
+    },
+
+    adv: {
+      showFullscreenAdv: function (options) {
+        setTimeout(function () {
+          options?.callbacks?.onClose?.(false);
+        }, 0);
+      },
+
+      showRewardedVideo: function (options) {
+        setTimeout(function () {
+          options?.callbacks?.onOpen?.();
+          options?.callbacks?.onRewarded?.();
+          options?.callbacks?.onClose?.();
+        }, 0);
+      },
+
+      showBannerAdv: async function () {
+        return {};
+      },
+
+      hideBannerAdv: async function () {
+        return {};
+      },
+
+      getBannerAdvStatus: async function () {
+        return {
+          stickyAdvIsShowing: false
+        };
+      }
+    },
+
+    features: {
+      LoadingAPI: {
+        ready: function () {}
+      },
+
+      GameplayAPI: {
+        start: function () {},
+        stop: function () {}
+      }
+    },
+
+    getPlayer: async function () {
+      return player;
+    },
+
+    getLeaderboards: async function () {
+      return leaderboards;
+    },
+
+    getPayments: async function () {
+      return {};
+    },
+
+    getStorage: async function () {
+      return localStorage;
+    },
+
+    getFlags: async function () {
+      return {};
+    },
+
+    isAvailableMethod: async function () {
+      return false;
+    },
+
+    dispatchEvent: async function () {
+      return true;
+    },
+
+    on: function () {},
+    off: function () {},
+
+    screen: {
+      fullscreen: {
+        status: "off",
+
+        request: async function () {
+          return true;
+        },
+
+        exit: async function () {
+          return true;
+        }
+      }
+    }
+  };
+
+  window.ysdk = ysdk;
+
+  window.YaGames = {
+    init: async function () {
+      return ysdk;
+    }
+  };
+
+  window.ym = window.ym || function () {};
+
+  function finishLoading() {
+    updateProgress(100, "Game ready!");
+
+    setTimeout(function () {
+      loading.style.opacity = "0";
+
+      setTimeout(function () {
+        loading.style.display = "none";
+        canvas.focus();
+      }, 450);
+    }, 400);
+  }
+
+  async function startGame() {
+    if (started) return;
+
+    started = true;
+
+    loading.style.display = "flex";
+    loading.style.opacity = "1";
+
+    updateProgress(
+      3,
+      "Preparing game files..."
+    );
+
+    try {
+      const dataUrl = await mergeFiles(
+        DATA,
+        "application/octet-stream",
+        function (p) {
+          updateProgress(
+            5 + p * 43,
+            "Downloading game data..."
+          );
+        }
+      );
+
+      const wasmUrl = await mergeFiles(
+        WASM,
+        "application/wasm",
+        function (p) {
+          updateProgress(
+            48 + p * 35,
+            "Downloading game engine..."
+          );
+        }
+      );
+
+      updateProgress(
+        85,
+        "Initializing Unity..."
+      );
+
+      await loadScript(
+        BUILD + "/Granny 2.loader.js"
+      );
+
+      if (
+        typeof createUnityInstance !== "function"
+      ) {
+        throw new Error(
+          "Unity loader did not initialize."
+        );
+      }
+
+      const config = {
+        dataUrl: dataUrl,
+
+        frameworkUrl:
+          BUILD + "/Granny 2.frameworkx.js",
+
+        codeUrl: wasmUrl,
+
+        streamingAssetsUrl:
+          BASE + "/StreamingAssets",
+
+        companyName: "Awesome",
+        productName: "Granny 2",
+        productVersion: "1.0",
+
+        showBanner: function (message, type) {
+          if (type === "error") {
+            showError(message);
+          } else {
+            console.warn(message);
+          }
+        }
+      };
+
+      gameInstance = await createUnityInstance(
+        canvas,
+        config,
+        function (p) {
+          updateProgress(
+            85 + p * 14,
+            "Starting game engine..."
+          );
+        }
+      );
+
+      window.myGameInstance = gameInstance;
+
+      finishLoading();
+
+    } catch (error) {
+      console.error(error);
+
+      showError(
+        "Game could not load. Check the console or refresh."
+      );
+    }
+  }
+
+  window.startGranny2 = startGame;
+
+  document.addEventListener(
+    "visibilitychange",
+    function () {
+      if (!gameInstance) return;
+
+      try {
+        gameInstance.SendMessage(
+          "AudioManager",
+          document.hidden
+            ? "MuteAudio"
+            : "UnmuteAudio"
+        );
+      } catch (error) {}
+    }
+  );
+
+  startGame();
+})();
+</script>
+
+</body>
+</html>' },
   { id: "vex-5", name: "Vex 5", category: "Platformer", icon: "🏃", rating: "4.9", url: "", html: "" },
   { id: "vex-6", name: "Vex 6", category: "Platformer", icon: "⚡", rating: "4.9", url: "", html: "" },
   { id: "brotato", name: "Brotato", category: "Action", icon: "🥔", rating: "4.9", url: "", html: "" },
