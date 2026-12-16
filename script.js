@@ -1,36 +1,53 @@
 
 /*
   UNBLOCKED GAMES I+
-  Christmas Edition
+  Christmas Browser Edition
 */
 
-// Add actual game URLs here when you send them.
-// For now, the homepage displays the game names.
+// Add game URLs when their game files are ready.
 
 const games = [
-  { name: "Granny 2", category: "Horror" },
-  { name: "Vex 5", category: "Platformer" },
-  { name: "Vex 6", category: "Platformer" },
-  { name: "Brotato", category: "Action" },
-  { name: "Spiral Roll", category: "Casual" },
-  { name: "Snow Rider 3D", category: "Racing" },
-  { name: "Ragdoll Archers", category: "Action" },
-  { name: "Dude Theft Auto", category: "Adventure" },
-  { name: "Knife Cutter", category: "Casual" }
+  { name: "Granny 2", category: "Horror", url: "" },
+  { name: "Vex 5", category: "Platformer", url: "" },
+  { name: "Vex 6", category: "Platformer", url: "" },
+  { name: "Brotato", category: "Action", url: "" },
+  { name: "Spiral Roll", category: "Casual", url: "" },
+  { name: "Snow Rider 3D", category: "Racing", url: "" },
+  { name: "Ragdoll Archers", category: "Action", url: "" },
+  { name: "Dude Theft Auto", category: "Adventure", url: "" },
+  { name: "Knife Cutter", category: "Casual", url: "" }
 ];
 
 const intro = document.getElementById("intro");
 const homepage = document.getElementById("homepage");
 const continueButton = document.getElementById("continueButton");
+
 const gameSearch = document.getElementById("gameSearch");
 const searchResults = document.getElementById("searchResults");
-const homeSearch = document.getElementById("homeSearch");
-const gameGrid = document.getElementById("gameGrid");
-const gameCount = document.getElementById("gameCount");
+
+const gameLauncher = document.getElementById("gameLauncher");
+const launcherTitle = document.getElementById("launcherTitle");
+const launcherDescription = document.getElementById("launcherDescription");
+const launcherNotice = document.getElementById("launcherNotice");
+const launcherActions = document.getElementById("launcherActions");
+
+const playGameButton = document.getElementById("playGameButton");
+const fullscreenButton = document.getElementById("fullscreenButton");
+const backToSearch = document.getElementById("backToSearch");
+
+const gameStage = document.getElementById("gameStage");
+const gameFrame = document.getElementById("gameFrame");
+const stageFullscreen = document.getElementById("stageFullscreen");
+const closeGame = document.getElementById("closeGame");
+
+const updatesNotice = document.getElementById("updatesNotice");
+const closeUpdates = document.getElementById("closeUpdates");
 
 let entered = false;
+let selectedGame = null;
+let selectedSuggestion = -1;
 
-// ENTER HOMEPAGE
+// INTRO TRANSITION
 
 function enterHomepage() {
   if (entered) return;
@@ -41,17 +58,21 @@ function enterHomepage() {
   setTimeout(() => {
     intro.classList.add("hidden");
     homepage.classList.remove("hidden");
-    document.body.style.overflow = "auto";
+
+    document.body.style.overflow = "hidden";
+
+    gameSearch.focus();
   }, 750);
 }
 
 continueButton.addEventListener("click", enterHomepage);
 
-// Spacebar shortcut.
-// Do not trigger when someone is typing in the search field.
+// SPACEBAR SHORTCUT
 
-document.addEventListener("keydown", (event) => {
-  const typing = event.target.matches("input, textarea");
+document.addEventListener("keydown", event => {
+  const typing = event.target.matches(
+    "input, textarea, select, button"
+  );
 
   if (
     event.code === "Space" &&
@@ -63,11 +84,16 @@ document.addEventListener("keydown", (event) => {
   }
 
   if (event.key === "Escape") {
-    searchResults.classList.remove("show");
+    if (!gameLauncher.classList.contains("hidden")) {
+      closeLauncher();
+    } else {
+      hideSearchResults();
+      updatesNotice.classList.add("hidden");
+    }
   }
 });
 
-// GAME SEARCH
+// SEARCH
 
 function findGames(query) {
   const normalized = query.trim().toLowerCase();
@@ -80,46 +106,63 @@ function findGames(query) {
   );
 }
 
-function showSearchResults(query) {
-  const matches = findGames(query);
+function hideSearchResults() {
+  searchResults.classList.remove("show");
+  gameSearch.setAttribute("aria-expanded", "false");
+  selectedSuggestion = -1;
+}
 
-  searchResults.innerHTML = "";
+function showSearchResults(query, showAll = false) {
+  const matches = showAll
+    ? games
+    : findGames(query);
 
-  if (!query.trim()) {
-    searchResults.classList.remove("show");
+  searchResults.replaceChildren();
+  selectedSuggestion = -1;
+
+  if (!query.trim() && !showAll) {
+    hideSearchResults();
     return;
   }
 
   searchResults.classList.add("show");
+  gameSearch.setAttribute("aria-expanded", "true");
 
   if (!matches.length) {
-    searchResults.innerHTML = `
-      <div class="search-result">
-        <span>No games found</span>
-        <small>Try another search</small>
-      </div>
-    `;
+    const empty = document.createElement("div");
+    empty.className = "no-results";
+    empty.textContent = "No games found. Try another search.";
+    searchResults.appendChild(empty);
     return;
   }
 
-  matches.slice(0, 6).forEach(game => {
+  matches.slice(0, 8).forEach((game, index) => {
     const button = document.createElement("button");
+
+    button.type = "button";
     button.className = "search-result";
-    button.innerHTML = `
-      <span>${escapeHTML(game.name)}</span>
-      <small>${escapeHTML(game.category)}</small>
-    `;
+    button.setAttribute("role", "option");
+    button.setAttribute("aria-selected", "false");
+
+    const name = document.createElement("span");
+    name.className = "result-name";
+
+    const symbol = document.createElement("span");
+    symbol.className = "result-symbol";
+    symbol.textContent = "✦";
+
+    const title = document.createElement("span");
+    title.textContent = game.name;
+
+    name.append(symbol, title);
+
+    const category = document.createElement("small");
+    category.textContent = game.category;
+
+    button.append(name, category);
 
     button.addEventListener("click", () => {
-      enterHomepage();
-
-      setTimeout(() => {
-        homeSearch.value = game.name;
-        renderGames(game.name);
-        document.getElementById("games").scrollIntoView({
-          behavior: "smooth"
-        });
-      }, 800);
+      openGame(game);
     });
 
     searchResults.appendChild(button);
@@ -131,80 +174,160 @@ gameSearch.addEventListener("input", () => {
 });
 
 gameSearch.addEventListener("keydown", event => {
-  if (event.key === "Enter") {
-    const query = gameSearch.value.trim();
+  const results = [
+    ...searchResults.querySelectorAll(".search-result")
+  ];
 
-    if (!query) {
-      enterHomepage();
+  if (event.key === "ArrowDown" && results.length) {
+    event.preventDefault();
+
+    selectedSuggestion = Math.min(
+      selectedSuggestion + 1,
+      results.length - 1
+    );
+
+    updateSelectedSuggestion(results);
+  }
+
+  if (event.key === "ArrowUp" && results.length) {
+    event.preventDefault();
+
+    selectedSuggestion = Math.max(
+      selectedSuggestion - 1,
+      0
+    );
+
+    updateSelectedSuggestion(results);
+  }
+
+  if (event.key === "Enter") {
+    event.preventDefault();
+
+    if (selectedSuggestion >= 0 && results[selectedSuggestion]) {
+      results[selectedSuggestion].click();
       return;
     }
 
-    enterHomepage();
+    const matches = findGames(gameSearch.value);
 
-    setTimeout(() => {
-      homeSearch.value = query;
-      renderGames(query);
-    }, 800);
+    if (matches.length) {
+      openGame(matches[0]);
+    }
+  }
+
+  if (event.key === "Escape") {
+    hideSearchResults();
   }
 });
+
+function updateSelectedSuggestion(results) {
+  results.forEach((result, index) => {
+    const active = index === selectedSuggestion;
+
+    result.classList.toggle("selected", active);
+    result.setAttribute("aria-selected", String(active));
+  });
+
+  if (results[selectedSuggestion]) {
+    results[selectedSuggestion].scrollIntoView({
+      block: "nearest"
+    });
+  }
+}
+
+// CLOSE RESULTS WHEN CLICKING OUTSIDE
 
 document.addEventListener("click", event => {
   if (!event.target.closest(".search-container")) {
-    searchResults.classList.remove("show");
+    hideSearchResults();
   }
 });
 
-// HOMEPAGE GAME GRID
+// OPEN GAME LAUNCHER
 
-function renderGames(query = "") {
-  const normalized = query.trim().toLowerCase();
+function openGame(game) {
+  selectedGame = game;
 
-  const filtered = games.filter(game =>
-    game.name.toLowerCase().includes(normalized) ||
-    game.category.toLowerCase().includes(normalized)
+  hideSearchResults();
+  updatesNotice.classList.add("hidden");
+
+  launcherTitle.textContent = game.name;
+  launcherDescription.textContent = game.category;
+
+  gameFrame.removeAttribute("src");
+  gameStage.classList.add("hidden");
+  document.getElementById("launcherCard").classList.remove("hidden");
+
+  if (game.url) {
+    launcherNotice.classList.add("hidden");
+    launcherActions.classList.remove("hidden");
+  } else {
+    launcherActions.classList.add("hidden");
+    launcherNotice.classList.remove("hidden");
+    launcherNotice.textContent =
+      "This game hasn't been connected yet. Its game HTML still needs to be added.";
+  }
+
+  gameLauncher.classList.remove("hidden");
+  gameLauncher.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+
+// PLAY GAME
+
+playGameButton.addEventListener("click", () => {
+  if (!selectedGame || !selectedGame.url) return;
+
+  document.getElementById("launcherCard").classList.add("hidden");
+  gameStage.classList.remove("hidden");
+
+  gameFrame.src = selectedGame.url;
+});
+
+// OPEN GAME IN NEW TAB
+
+function openFullscreen() {
+  if (!selectedGame || !selectedGame.url) return;
+
+  window.open(
+    selectedGame.url,
+    "_blank",
+    "noopener,noreferrer"
   );
-
-  gameGrid.innerHTML = "";
-
-  filtered.forEach(game => {
-    const card = document.createElement("article");
-    card.className = "game-card";
-
-    card.innerHTML = `
-      <h3>${escapeHTML(game.name)}</h3>
-      <p>${escapeHTML(game.category)}</p>
-      <span class="game-tag">CHRISTMAS COLLECTION</span>
-    `;
-
-    gameGrid.appendChild(card);
-  });
-
-  gameCount.textContent = `${filtered.length} GAMES`;
-
-  if (!filtered.length) {
-    gameGrid.innerHTML = `
-      <p style="color:#a5b5aa">No matching games found.</p>
-    `;
-  }
 }
 
-homeSearch.addEventListener("input", () => {
-  renderGames(homeSearch.value);
-});
+fullscreenButton.addEventListener("click", openFullscreen);
+stageFullscreen.addEventListener("click", openFullscreen);
 
-// Prevent HTML injection in displayed game names.
+// CLOSE GAME STAGE
 
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, character => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[character]);
+function closeGameStage() {
+  gameFrame.removeAttribute("src");
+
+  gameStage.classList.add("hidden");
+  document.getElementById("launcherCard").classList.remove("hidden");
 }
 
-// NAVIGATION
+closeGame.addEventListener("click", closeGameStage);
+
+// CLOSE LAUNCHER
+
+function closeLauncher() {
+  gameFrame.removeAttribute("src");
+
+  gameStage.classList.add("hidden");
+  gameLauncher.classList.add("hidden");
+  gameLauncher.setAttribute("aria-hidden", "true");
+
+  document.getElementById("launcherCard").classList.remove("hidden");
+
+  document.body.style.overflow = "hidden";
+  gameSearch.focus();
+}
+
+backToSearch.addEventListener("click", closeLauncher);
+
+// SIDEBAR NAVIGATION
 
 document.querySelectorAll(".nav-button").forEach(button => {
   button.addEventListener("click", () => {
@@ -214,25 +337,43 @@ document.querySelectorAll(".nav-button").forEach(button => {
 
     button.classList.add("active");
 
-    const section = button.dataset.section;
+    const action = button.dataset.action;
 
-    if (section === "home") {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    } else if (section === "games") {
-      document.getElementById("games").scrollIntoView({
-        behavior: "smooth"
-      });
-    } else if (section === "updates") {
-      document.getElementById("games").scrollIntoView({
-        behavior: "smooth"
-      });
+    if (action === "search") {
+      updatesNotice.classList.add("hidden");
+      hideSearchResults();
+      gameSearch.value = "";
+      gameSearch.focus();
+    }
+
+    if (action === "games") {
+      updatesNotice.classList.add("hidden");
+      gameSearch.focus();
+      showSearchResults("", true);
+    }
+
+    if (action === "updates") {
+      hideSearchResults();
+      updatesNotice.classList.remove("hidden");
     }
   });
 });
 
+// LOGO RETURNS TO SEARCH
+
 document.getElementById("homeLogo").addEventListener("click", event => {
   event.preventDefault();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+
+  updatesNotice.classList.add("hidden");
+  gameSearch.value = "";
+  hideSearchResults();
+  gameSearch.focus();
+});
+
+// CLOSE UPDATES NOTICE
+
+closeUpdates.addEventListener("click", () => {
+  updatesNotice.classList.add("hidden");
 });
 
 // SNOWFALL
@@ -241,13 +382,12 @@ function createSnow() {
   const snow = document.getElementById("snow");
   const symbols = ["❄", "·", "✦"];
 
-  for (let i = 0; i < 45; i++) {
+  for (let i = 0; i < 40; i++) {
     const flake = document.createElement("span");
 
     flake.className = "snowflake";
-    flake.textContent = symbols[
-      Math.floor(Math.random() * symbols.length)
-    ];
+    flake.textContent =
+      symbols[Math.floor(Math.random() * symbols.length)];
 
     flake.style.left = Math.random() * 100 + "%";
     flake.style.fontSize = (6 + Math.random() * 11) + "px";
@@ -265,8 +405,8 @@ function startParticles() {
   const canvas = document.getElementById("particles");
   const ctx = canvas.getContext("2d");
 
-  let width;
-  let height;
+  let width = 0;
+  let height = 0;
   let particles = [];
 
   function resize() {
@@ -280,13 +420,13 @@ function startParticles() {
 
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
-    particles = Array.from({ length: 55 }, () => ({
+    particles = Array.from({ length: 50 }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      radius: Math.random() * 2 + .5,
-      speed: Math.random() * .35 + .08,
-      color: Math.random() > .5 ? "#c91524" : "#277a49",
-      alpha: Math.random() * .6 + .2
+      radius: Math.random() * 2 + 0.5,
+      speed: Math.random() * 0.35 + 0.08,
+      color: Math.random() > 0.5 ? "#c91524" : "#277a49",
+      alpha: Math.random() * 0.6 + 0.2
     }));
   }
 
@@ -332,6 +472,5 @@ function startParticles() {
 
 document.body.style.overflow = "hidden";
 
-renderGames();
 createSnow();
 startParticles();
