@@ -5,7 +5,6 @@
     "title": "Welcome to unblockedOS Holiday Edition",
     "date": "2026-12-19",
     "body": "Welcome to unblocked games I+! We love that you are here to enjoy our FREE public website! (Only made for hall co students tho) If a teacher is coming your way or watching your screen press ` for PANIC cloack! FYI: New users passwords untill they set one is 1234!"
-    "body": "Please note that if you are on Embedd runner that regular google urls like youtube.com or google.com or drive.google.com they will not work due to googles security wall!"
   },
   {
     "id": "ann-2026-12-18",
@@ -13,5 +12,12 @@
     "title": "Repo-Backed Announcements Live",
     "date": "2026-12-18",
     "body": "Announcements are now read from announcements.json so everyone on GitHub Pages sees the same updates without localStorage drift."
-  }
+  },
+]
+ "id": "ann-2026-12-19",
+    "tag": "HOLIDAY BUILD",
+    "title": "Embedd runner: URLS",
+    "date": "2026-12-19",
+    "body": "In embedd runner, google urls WILL NOT work (EX: google.com, docs.google.com, youtube.com, drive.google.com, etc) Thanks! Happy holidays and merry christmas!! 🤶
+   }
 ]
