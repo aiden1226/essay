@@ -1,5 +1,20 @@
 [
-  { "title": "Welcome to unblockedOS Holiday Edition", "date": "2026-12-19", "body": "Welcome to unblocked games I+! We love that you are here to enjoy our FREE public website! (Only made for hall co students tho) If a teacher is coming your way or watching your screen press ` for PANIC cloack! FYI: New users passwords untill they set one is 1234!" },
-  { "title": "Embedd runner: URLS", "date": "2026-12-19", "body": "In embedd runner, google urls WILL NOT work (EX: google.com, docs.google.com, youtube.com, drive.google.com, etc) Thanks! Happy holidays and merry christmas!! 🤶" },
-  { "title": "Repo-Backed Announcements Live", "date": "2026-12-18", "body": "Announcements are now read from announcements.json so everyone on GitHub Pages sees the same updates without localStorage drift." }
+  {
+    "title": "Welcome to unblockedOS Holiday Edition",
+    "date": "2026-12-19",
+    "pinned": true,
+    "body": "Welcome to unblocked games I+! We love that you are here to enjoy our FREE public website! (Only made for hall co students tho) If a teacher is coming your way or watching your screen press ` for PANIC cloack! FYI: New users passwords untill they set one is 1234!"
+  },
+  {
+    "title": "Embedd runner: URLS",
+    "date": "2026-12-19",
+    "pinned": false,
+    "body": "In embedd runner, google urls WILL NOT work (EX: google.com, docs.google.com, youtube.com, drive.google.com, etc) Thanks! Happy holidays and merry christmas!! 🤶"
+  },
+  {
+    "title": "Repo-Backed Announcements Live",
+    "date": "2026-12-18",
+    "pinned": false,
+    "body": "Announcements are now read from announcements.json so everyone on GitHub Pages sees the same updates without localStorage drift."
+  }
 ]
